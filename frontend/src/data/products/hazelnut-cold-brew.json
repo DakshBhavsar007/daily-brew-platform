@@ -1,0 +1,84 @@
+{
+  "id": "hazelnut-cold-brew",
+  "slug": "hazelnut-cold-brew",
+  "sortOrder": 2,
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "subtitle": "Slow-steeped Arabica cold brew with roasted hazelnut aroma",
+  "category": "Ready-to-Drink Cold Brew",
+  "packSize": "200 ml × 6 pack",
+  "description": "Our same slow-steeped black Arabica cold brew base infused with natural roasted hazelnut flavoring, without added sugar or dairy.",
+  "price": null,
+  "mrp": null,
+  "currency": "INR",
+  "pricingNote": "Price and MRP were not specified in the assignment brief and are intentionally left blank rather than invented.",
+  "caffeineInfo": "About 150 mg caffeine per 200 ml bottle",
+  "storageNote": "Keep refrigerated at 2–6°C. Once opened, finish within 7 days.",
+  "image": {
+    "alt": "Illustrative 6-bottle pack visual for Daily Brew Hazelnut Cold Brew (200 ml × 6)",
+    "caption": "200 ml × 6 glass bottle pack · Natural hazelnut aroma",
+    "badge": "Hazelnut",
+    "tone": "hazelnut"
+  },
+  "benefits": [
+    {
+      "title": "Roasted hazelnut finish",
+      "detail": "Pairs slow-steeped Arabica coffee with natural hazelnut flavoring for an aromatic chilled pour."
+    },
+    {
+      "title": "Unsweetened & dairy-free",
+      "detail": "Gives nutty aroma without syrupy sweetness, so you can enjoy it black or with your preferred milk."
+    },
+    {
+      "title": "Consistent daily caffeine",
+      "detail": "Delivers the same ~150 mg caffeine per 200 ml bottle as our Classic Cold Brew."
+    }
+  ],
+  "ingredients": [
+    "Filtered water",
+    "100% roasted Arabica coffee",
+    "Natural hazelnut flavoring"
+  ],
+  "dietaryNotes": "Vegetarian, dairy-free, no added sugar, and free from artificial preservatives. Customers with tree-nut or food allergies should inspect the bottle label or ask support before ordering.",
+  "servingInstructions": [
+    "Keep chilled at 2–6°C and swirl gently before opening.",
+    "Pour over ice straight from the bottle, or top with chilled milk or oat milk to highlight the hazelnut notes.",
+    "Do not heat or microwave the glass bottle directly. Once opened, finish within 7 days."
+  ],
+  "faqs": [
+    {
+      "question": "How is Hazelnut Cold Brew different from Classic Cold Brew?",
+      "answer": "Hazelnut Cold Brew uses the same slow-steeped 200 ml × 6 Arabica cold brew base and adds natural hazelnut flavoring, while Classic Cold Brew is unflavored."
+    },
+    {
+      "question": "Does Hazelnut Cold Brew contain sugar or dairy?",
+      "answer": "No. Both Classic and Hazelnut Cold Brew have no added sugar and no dairy."
+    },
+    {
+      "question": "What should I keep in mind if I have nut allergies?",
+      "answer": "Hazelnut Cold Brew uses natural hazelnut flavoring. Customers with tree-nut or specific food allergies should check the bottle label or contact Daily Brew support before ordering."
+    },
+    {
+      "question": "How should I store opened and unopened bottles?",
+      "answer": "Keep all bottles refrigerated at 2–6°C. Once a bottle is opened, finish it within 7 days."
+    }
+  ],
+  "reviewsNotice": "Illustrative storefront layout — sample placeholder notes below, not verified customer reviews.",
+  "reviews": [
+    {
+      "id": "rev-hazelnut-1",
+      "author": "Sample Reader C",
+      "title": "Nutty aroma without sweetness",
+      "comment": "Placeholder preview copy showing how Hazelnut Cold Brew renders through the same product template.",
+      "rating": 5,
+      "sampleLabel": "Sample placeholder"
+    },
+    {
+      "id": "rev-hazelnut-2",
+      "author": "Sample Reader D",
+      "title": "Pairs cleanly with cold milk",
+      "comment": "Placeholder preview copy demonstrating consistent layout across catalog items.",
+      "rating": 4,
+      "sampleLabel": "Sample placeholder"
+    }
+  ]
+}

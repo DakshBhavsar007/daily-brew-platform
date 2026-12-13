@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kb-001",
+    "source": "supplied",
+    "category": "storage",
+    "topic": "storage",
+    "question": "How should I store Daily Brew cold brew and coffee beans?",
+    "text": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening."
+  },
+  {
+    "id": "kb-002",
+    "source": "supplied",
+    "category": "brewing",
+    "topic": "brewing",
+    "question": "How do I make cold brew at home?",
+    "text": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain."
+  },
+  {
+    "id": "kb-003",
+    "source": "supplied",
+    "category": "health-safety",
+    "topic": "health-safety",
+    "question": "Can I drink Daily Brew during pregnancy, with a heart condition, or with medication?",
+    "text": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, advise the customer to consult their doctor. Never give medical advice."
+  },
+  {
+    "id": "kb-004",
+    "source": "supplied",
+    "category": "orders",
+    "topic": "orders",
+    "question": "How long do shipping and delivery take, and how do I check order status?",
+    "text": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team."
+  },
+  {
+    "id": "kb-005",
+    "source": "supplied",
+    "category": "caffeine",
+    "topic": "caffeine",
+    "question": "How much caffeine is in Daily Brew cold brew and instant coffee?",
+    "text": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg."
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "id": "classic-cold-brew",
+  "slug": "classic-cold-brew",
+  "sortOrder": 1,
+  "name": "Daily Brew Classic Cold Brew",
+  "subtitle": "Slow-steeped black Arabica cold brew",
+  "category": "Ready-to-Drink Cold Brew",
+  "packSize": "200 ml × 6 pack",
+  "description": "Unflavored black Arabica coffee steeped slowly in filtered cold water for a smooth, low-acidity everyday bottle.",
+  "price": 540,
+  "mrp": 600,
+  "currency": "INR",
+  "caffeineInfo": "About 150 mg caffeine per 200 ml bottle",
+  "storageNote": "Keep refrigerated at 2–6°C. Once opened, finish within 7 days.",
+  "image": {
+    "alt": "Illustrative 6-bottle pack visual for Daily Brew Classic Cold Brew (200 ml × 6)",
+    "caption": "200 ml × 6 glass bottle pack · Keep refrigerated at 2–6°C",
+    "badge": "Classic Black",
+    "tone": "espresso"
+  },
+  "benefits": [
+    {
+      "title": "Ready to pour anytime",
+      "detail": "Pre-brewed in small batches so you can pour straight over ice with no steeping wait."
+    },
+    {
+      "title": "Smooth, low-acidity profile",
+      "detail": "Cold water extraction yields a naturally rounder black coffee with restrained bitterness."
+    },
+    {
+      "title": "Zero added sugar or dairy",
+      "detail": "Brewed only with roasted Arabica coffee and filtered water — drink black or customize with milk."
+    }
+  ],
+  "ingredients": [
+    "Filtered water",
+    "100% roasted Arabica coffee"
+  ],
+  "dietaryNotes": "Vegetarian, dairy-free, no added sugar, and free from artificial preservatives.",
+  "servingInstructions": [
+    "Keep chilled at 2–6°C and swirl gently before opening.",
+    "Pour a 200 ml bottle straight over ice, or dilute with chilled water or dairy/plant milk to taste.",
+    "Do not heat or microwave the glass bottle directly. Once opened, finish within 7 days."
+  ],
+  "faqs": [
+    {
+      "question": "How should I store Daily Brew Classic Cold Brew?",
+      "answer": "Keep bottles refrigerated at 2–6°C at all times. Once opened, finish within 7 days."
+    },
+    {
+      "question": "How much caffeine is in one bottle?",
+      "answer": "One 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine."
+    },
+    {
+      "question": "Does Classic Cold Brew contain added sugar or milk?",
+      "answer": "No. It contains only filtered water and 100% roasted Arabica coffee, with no added sugar and no dairy."
+    },
+    {
+      "question": "How long do shipping and delivery take?",
+      "answer": "Orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code."
+    }
+  ],
+  "reviewsNotice": "Illustrative storefront layout — sample placeholder notes below, not verified customer reviews.",
+  "reviews": [
+    {
+      "id": "rev-classic-1",
+      "author": "Sample Reader A",
+      "title": "Clean black coffee over ice",
+      "comment": "Placeholder preview copy showing how customer notes appear once verified reviews are connected.",
+      "rating": 5,
+      "sampleLabel": "Sample placeholder"
+    },
+    {
+      "id": "rev-classic-2",
+      "author": "Sample Reader B",
+      "title": "Easy weekday routine",
+      "comment": "Placeholder preview copy demonstrating multi-column review layout without fabricated buyer claims.",
+      "rating": 4,
+      "sampleLabel": "Sample placeholder"
+    }
+  ]
+}

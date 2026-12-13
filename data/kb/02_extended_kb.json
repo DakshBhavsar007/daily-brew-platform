@@ -1,0 +1,106 @@
+[
+  {
+    "id": "kb-006",
+    "source": "added",
+    "category": "storage",
+    "topic": "unopened-shelf-life",
+    "question": "How long do unopened cold brew bottles and instant coffee last?",
+    "text": "Unopened Daily Brew cold brew bottles should be kept refrigerated at 2–6°C and have a sample shelf life of 60 days from the bottling date printed on the cap. Keep Daily Brew instant coffee jars tightly sealed in a cool, dry place and consume within 6 months of opening."
+  },
+  {
+    "id": "kb-007",
+    "source": "added",
+    "category": "products",
+    "topic": "classic-cold-brew",
+    "question": "What is Daily Brew Classic Cold Brew and what does it cost?",
+    "text": "Daily Brew Classic Cold Brew is a 200 ml × 6 bottle pack brewed with slow-steeped Arabica coffee for a smooth, low-acidity black coffee taste. The 6-pack has an MRP of ₹600 and a selling price of ₹540."
+  },
+  {
+    "id": "kb-008",
+    "source": "added",
+    "category": "products",
+    "topic": "hazelnut-cold-brew",
+    "question": "What is the difference between Classic Cold Brew and Hazelnut Cold Brew?",
+    "text": "Daily Brew Classic Cold Brew is unflavored black Arabica cold brew, while Daily Brew Hazelnut Cold Brew adds natural roasted hazelnut aroma to the same slow-steeped 200 ml × 6 cold brew base. Both variants have no added sugar and no dairy."
+  },
+  {
+    "id": "kb-009",
+    "source": "added",
+    "category": "ingredients-allergens",
+    "topic": "ingredients-and-allergens",
+    "question": "What are the ingredients and allergen notes in Daily Brew products?",
+    "text": "Daily Brew Classic Cold Brew contains only filtered water and 100% roasted Arabica coffee, with no added sugar and no dairy. Hazelnut Cold Brew adds natural hazelnut flavoring. All Daily Brew drinks and beans are vegetarian, dairy-free, and free from artificial preservatives. Customers with tree-nut or specific food allergies should check the bottle label or ask support before ordering."
+  },
+  {
+    "id": "kb-010",
+    "source": "added",
+    "category": "brewing",
+    "topic": "serving-cold-brew",
+    "question": "How should I serve ready-to-drink Daily Brew cold brew?",
+    "text": "Daily Brew ready-to-drink cold brew bottles come ready to pour straight over ice. If you prefer a lighter or milk-based drink, top a 200 ml bottle with a splash of chilled water, dairy milk, or plant-based milk. Do not heat or microwave the glass bottle directly."
+  },
+  {
+    "id": "kb-011",
+    "source": "added",
+    "category": "brewing",
+    "topic": "instant-coffee-preparation",
+    "question": "How do I prepare Daily Brew instant coffee hot or iced?",
+    "text": "For hot coffee, dissolve 1 teaspoon (about 2 g) of Daily Brew instant coffee in 150–180 ml of hot water or warm milk. For iced instant coffee, dissolve 1 teaspoon in 30 ml of warm water first, stir well, and then pour over ice with chilled water or cold milk."
+  },
+  {
+    "id": "kb-012",
+    "source": "added",
+    "category": "products",
+    "topic": "coffee-beans-variants",
+    "question": "What coffee beans does Daily Brew sell and what grind options exist?",
+    "text": "Daily Brew sells 250 g packs of small-batch roasted Arabica coffee beans. Customers can choose Whole Bean (for grinding fresh at home) or Coarse Grind (ready for home cold brew, French press, and pour-over)."
+  },
+  {
+    "id": "kb-013",
+    "source": "added",
+    "category": "caffeine",
+    "topic": "caffeine-and-decaf",
+    "question": "Does Daily Brew sell decaf coffee, and how do product caffeine levels compare?",
+    "text": "Both Classic Cold Brew and Hazelnut Cold Brew contain about 150 mg of caffeine per 200 ml bottle, whereas one cup of Daily Brew instant coffee contains about 60 mg. Daily Brew does not currently offer a decaffeinated product."
+  },
+  {
+    "id": "kb-014",
+    "source": "added",
+    "category": "offers",
+    "topic": "offers-and-coupons",
+    "question": "How do Daily Brew promotional offers and discount codes work?",
+    "text": "Active offers and discount codes are shown automatically in the Daily Brew Store promotional banner while valid between their configured start and end dates. Unless explicitly stated in an offer, only one coupon code can be applied per order."
+  },
+  {
+    "id": "kb-015",
+    "source": "added",
+    "category": "orders",
+    "topic": "shipping-fees-and-cod",
+    "question": "What are Daily Brew shipping charges and is Cash on Delivery available?",
+    "text": "Under our sample shipping policy, prepaid orders of ₹499 or above ship free across serviceable Indian pin codes, while orders below ₹499 have a ₹50 delivery fee. Cash on Delivery (COD) is available on eligible pin codes for orders up to ₹3,000."
+  },
+  {
+    "id": "kb-016",
+    "source": "added",
+    "category": "returns-refunds",
+    "topic": "damaged-orders-and-refunds",
+    "question": "What is Daily Brew's policy for damaged bottles, leaks, or refunds?",
+    "text": "Because coffee and cold brew are perishable food items, opened or consumed orders cannot be returned. Under our sample support policy, if your order arrives damaged, leaking, or with missing items, contact support within 48 hours of delivery with your order number and clear photos for a replacement or refund."
+  },
+  {
+    "id": "kb-017",
+    "source": "added",
+    "category": "payments-orders",
+    "topic": "payment-methods-and-cancellations",
+    "question": "What payment methods are accepted and can I cancel or modify an order?",
+    "text": "Daily Brew accepts UPI, debit and credit cards, net banking, and eligible Cash on Delivery. To change an address or cancel an order, contact support with your order number immediately; modifications are only possible before dispatch (usually within 1–2 business days)."
+  },
+  {
+    "id": "kb-018",
+    "source": "added",
+    "category": "subscriptions",
+    "topic": "subscriptions-and-bulk-orders",
+    "question": "Do you offer coffee subscriptions or bulk/repeat office orders?",
+    "text": "Daily Brew does not currently offer automated recurring subscriptions. Customers can reorder packs directly from the Daily Brew Store anytime, and teams looking for bulk office orders can share their requirements with our support team."
+  }
+]
