@@ -5,14 +5,18 @@
   --color-espresso: #241914;
   --color-coffee: #493329;
   --color-cream: #F7F3EC;
+  --color-ivory: #FAF6EE;
   --color-paper: #FFFEFB;
   --color-taupe: #8A7B70;
   --color-terracotta: #B96F45;
   --color-terracotta-dark: #9D5A34;
+  --color-copper: #B96F45;
+  --color-caramel: #C88A56;
   --color-success: #47765B;
   --color-warning: #B77932;
   --color-error: #B64D43;
   --color-border-warm: #E5DDD2;
+  --color-border-strong: #CFC3B4;
   --color-sand: #EFE8DC;
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;

@@ -43,14 +43,14 @@ export function PromoBanner({
     <div
       role="region"
       aria-label="Promotional offer"
-      className="border-b border-espresso/20 bg-coffee text-paper"
+      className="border-y border-copper/35 bg-coffee text-paper"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center rounded bg-terracotta px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-paper">
+          <span className="inline-flex items-center rounded bg-copper px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-paper">
             Offer
           </span>
-          <span className="font-semibold text-paper">{offer.title}</span>
+          <span className="font-display text-base font-medium text-paper">{offer.title}</span>
           <span className="text-cream/90">{offer.description}</span>
         </div>
 

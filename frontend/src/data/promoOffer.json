@@ -4,5 +4,5 @@
   "description": "Flat 15% off on Daily Brew cold brew packs — apply code BREW15 during checkout.",
   "couponCode": "BREW15",
   "startDate": "2026-12-01T00:00:00+05:30",
-  "endDate": "2026-12-31T23:59:59+05:30"
+  "endDate": "2026-12-31T23:59:59.999+05:30"
 }

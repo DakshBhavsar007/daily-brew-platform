@@ -13,7 +13,8 @@
   "caffeineInfo": "About 150 mg caffeine per 200 ml bottle",
   "storageNote": "Keep refrigerated at 2–6°C. Once opened, finish within 7 days.",
   "image": {
-    "alt": "Illustrative 6-bottle pack visual for Daily Brew Classic Cold Brew (200 ml × 6)",
+    "src": "/images/classic-cold-brew.jpg",
+    "alt": "Daily Brew Classic Cold Brew 200 ml dark amber glass bottle on beige stone beside an iced coffee glass and roasted Arabica beans",
     "caption": "200 ml × 6 glass bottle pack · Keep refrigerated at 2–6°C",
     "badge": "Classic Black",
     "tone": "espresso"

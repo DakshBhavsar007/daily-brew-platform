@@ -11,14 +11,18 @@ describe("Promotional offer date-window and config validation", () => {
     expect(result.status).toBe("upcoming");
   });
 
-  it("shows the banner at the exact start date, during the window, and at the exact end date", () => {
+  it("shows the banner at the exact start date, during the window, and through the final second", () => {
     const atStart = new Date("2026-12-01T00:00:00+05:30");
     const during = new Date("2026-12-13T18:30:00+05:30");
-    const atEnd = new Date("2026-12-31T23:59:59+05:30");
+    const atEndSecond = new Date("2026-12-31T23:59:59+05:30");
+    const atEndSubsecond = new Date("2026-12-31T23:59:59.500+05:30");
+    const atEndMillisecond = new Date("2026-12-31T23:59:59.999+05:30");
 
     expect(evaluatePromoOffer(promoOfferConfig, atStart).isActive).toBe(true);
     expect(evaluatePromoOffer(promoOfferConfig, during).isActive).toBe(true);
-    expect(evaluatePromoOffer(promoOfferConfig, atEnd).isActive).toBe(true);
+    expect(evaluatePromoOffer(promoOfferConfig, atEndSecond).isActive).toBe(true);
+    expect(evaluatePromoOffer(promoOfferConfig, atEndSubsecond).isActive).toBe(true);
+    expect(evaluatePromoOffer(promoOfferConfig, atEndMillisecond).isActive).toBe(true);
   });
 
   it("handles UTC vs IST timezone boundaries consistently", () => {

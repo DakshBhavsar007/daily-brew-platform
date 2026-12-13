@@ -2,7 +2,8 @@
 
 Date: 2026-12-13  
 Browser Engine Used: Playwright Chromium (`chromium-1208` headless) via pre-installed Anaconda Playwright (`playwright.exe`)  
-Note on Browser Tooling: Chrome DevTools MCP (`chrome_devtools`) could not attach because `DevToolsActivePort` was absent (`chrome://inspect/#remote-debugging` not enabled on the host Chrome profile), so interactive DOM, network, console, and visual screenshot verification was executed in real headless Chromium (`1440x900` desktop and `375x812` mobile) against both live dev servers running simultaneously.
+Note on Scope: Sections 1–7 preserve the initial pre-upgrade E2E pass (`20` frontend tests, initial Store layout). See Section 8 below and [`docs/FINAL_APPLICATION_AUDIT.md`](./FINAL_APPLICATION_AUDIT.md) for post-Store-upgrade (`1440px`, `1024px`, `768px`, `375px`), live `Baseline` + `Optimized` browser coverage, and remediation results (`24` frontend tests, `38` backend tests).  
+Note on Browser Tooling: Chrome DevTools MCP (`chrome_devtools`) could not attach because `DevToolsActivePort` was absent (`chrome://inspect/#remote-debugging` not enabled on the host Chrome profile), so interactive DOM, network, console, and visual screenshot verification was executed in real headless Chromium against both live dev servers running simultaneously.
 
 ---
 
@@ -124,3 +125,13 @@ All verification commands ran after the final frontend edits and after stopping 
 | Frontend tests | `cd frontend; npm test` | **PASS** | `Test Files 5 passed (5)`, `Tests 20 passed (20)` (`15.14s`) |
 | TypeScript check | `cd frontend; npm run typecheck` | **PASS** | Exited `0` (`tsc -b --noEmit`) |
 | Production build | `cd frontend; npm run build` | **PASS** | `✓ built in 1.18s` (`dist/index.html 0.77 kB`, CSS `30.77 kB`, JS `296.09 kB`) |
+
+---
+
+## 8. Post-Audit & Store Upgrade Re-Verification (Latest)
+
+Following the Daily Brew Store studio-photography upgrade and remediation of all findings in [`docs/FINAL_APPLICATION_AUDIT.md`](./FINAL_APPLICATION_AUDIT.md):
+
+- **Expanded Responsive Coverage (`1440px`, `1024px`, `768px`, `375px`)**: Verified `/`, `/store`, `/store/hazelnut-cold-brew`, `/brew-buddy`, and `/orderflow` across all 4 viewport widths in Playwright Chromium with `0` horizontal overflow, `headerH = 73px`, single-line header links, `0` broken images (`hero-cold-brew.jpg`, `classic-cold-brew.jpg`, `hazelnut-cold-brew.jpg`, `cold-brew-collection.jpg`), zero `SiteFooter` collision at `768px`, and single-line `Brew Buddy` mode toggle buttons (`36px` height) at `768px` and `375px`.
+- **Previously Untested Cases Now Passed Live**: Verified **Baseline (`Full KB`)** mode in the live browser (medical pregnancy safety advice), sub-second promo boundaries (`2026-12-31T23:59:59.500+05:30` and `.999+05:30` visible; `2027-01-01T00:00:00.000+05:30` hidden via `page.clock.set_fixed_time`), `404 · Page Not Found` handling on `/nonexistent-route` with recovery to `/`, and per-item bag `-`/`+`/`Remove` controls persisted across `/store` -> `/brew-buddy` -> `/store`.
+- **Latest Automated Results**: Backend `uv run pytest -v` (`38 passed`), frontend `npm test` (`Test Files 5 passed (5)`, `Tests 24 passed (24)`), `npm run typecheck` (exit `0`), and `npm run build` (`✓ built in 763ms`).

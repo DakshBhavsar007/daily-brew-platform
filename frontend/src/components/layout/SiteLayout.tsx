@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import type { AppRoute } from "../../utils/routes";
+import { normalizeRoute, type AppRoute } from "../../utils/routes";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter, type HealthState } from "./SiteFooter";
 
 interface SiteLayoutProps {
   currentRoute: AppRoute;
   onNavigate: (route: AppRoute) => void;
+  onNavigatePath?: (path: string) => void;
   health: HealthState;
   onRetryHealth: () => void;
   children: ReactNode;
@@ -14,6 +15,7 @@ interface SiteLayoutProps {
 export function SiteLayout({
   currentRoute,
   onNavigate,
+  onNavigatePath,
   health,
   onRetryHealth,
   children,
@@ -33,7 +35,13 @@ export function SiteLayout({
         {children}
       </main>
 
-      <SiteFooter health={health} onRetryHealth={onRetryHealth} />
+      <SiteFooter
+        health={health}
+        onRetryHealth={onRetryHealth}
+        onNavigatePath={
+          onNavigatePath ?? ((path) => onNavigate(normalizeRoute(path)))
+        }
+      />
     </div>
   );
 }

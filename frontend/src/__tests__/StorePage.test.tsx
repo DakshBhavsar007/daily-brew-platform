@@ -83,7 +83,7 @@ describe("Daily Brew Store UI & PromoBanner", () => {
     ).toBeInTheDocument();
   });
 
-  it("updates the shopping bag preview without fake checkout", () => {
+  it("updates the shopping bag preview with per-item controls and without fake checkout", () => {
     render(<StatefulStoreWrapper />);
 
     fireEvent.click(screen.getByRole("button", { name: "Increase quantity" }));
@@ -92,6 +92,31 @@ describe("Daily Brew Store UI & PromoBanner", () => {
     const bag = screen.getByRole("complementary", { name: "Shopping bag preview" });
     expect(within(bag).getByText(/2 packs/)).toBeInTheDocument();
     expect(within(bag).getByText(/Subtotal: ₹1,080/)).toBeInTheDocument();
+
+    fireEvent.click(
+      within(bag).getByRole("button", {
+        name: "Increase quantity of Daily Brew Classic Cold Brew",
+      }),
+    );
+    expect(within(bag).getByText(/3 packs/)).toBeInTheDocument();
+    expect(within(bag).getByText(/Subtotal: ₹1,620/)).toBeInTheDocument();
+
+    fireEvent.click(
+      within(bag).getByRole("button", {
+        name: "Decrease quantity of Daily Brew Classic Cold Brew",
+      }),
+    );
+    expect(within(bag).getByText(/2 packs/)).toBeInTheDocument();
+    expect(within(bag).getByText(/Subtotal: ₹1,080/)).toBeInTheDocument();
+
+    fireEvent.click(
+      within(bag).getByRole("button", {
+        name: "Remove Daily Brew Classic Cold Brew from bag",
+      }),
+    );
+    expect(
+      screen.queryByRole("complementary", { name: "Shopping bag preview" }),
+    ).toBeNull();
   });
 
   it("hides PromoBanner outside dates, when disabled, and on malformed config", () => {
@@ -126,6 +151,48 @@ describe("Daily Brew Store UI & PromoBanner", () => {
     expect(errorSpy).toHaveBeenCalled();
 
     errorSpy.mockRestore();
+  });
+
+  it("renders StoreHero, craft benefits bar, studio product photography, and quick-add card action", () => {
+    render(<StatefulStoreWrapper />);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Slow-steeped cold brew, bottled for clean mornings\./i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Daily Brew craft highlights" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("100% Roasted Arabica")).toBeInTheDocument();
+
+    const imgs = screen.getAllByRole("img");
+    expect(imgs.some((img) => img.getAttribute("src") === "/images/hero-cold-brew.jpg")).toBe(true);
+    expect(imgs.some((img) => img.getAttribute("src") === "/images/cold-brew-collection.jpg")).toBe(true);
+    expect(imgs.some((img) => img.getAttribute("src") === "/images/classic-cold-brew.jpg")).toBe(true);
+    expect(imgs.some((img) => img.getAttribute("src") === "/images/hazelnut-cold-brew.jpg")).toBe(true);
+
+    expect(screen.getByText("Price pending confirmation")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Add pack · ₹540/i }));
+    const bag = screen.getByRole("complementary", { name: "Shopping bag preview" });
+    expect(within(bag).getByText(/1 pack/)).toBeInTheDocument();
+    expect(within(bag).getByText(/Subtotal: ₹540/)).toBeInTheDocument();
+  });
+
+  it("handles broken images gracefully without leaving broken img elements", () => {
+    render(<StatefulStoreWrapper />);
+
+    const imgs = screen.getAllByRole("img");
+    for (const img of imgs) {
+      fireEvent.error(img);
+    }
+
+    expect(
+      screen.getByText(/100% roasted Arabica cold-steeped in 200 ml × 6 chilled glass packs\./i),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("DAILY").length).toBeGreaterThan(0);
   });
 
   it("preserves Brew Buddy page rendering cleanly", () => {

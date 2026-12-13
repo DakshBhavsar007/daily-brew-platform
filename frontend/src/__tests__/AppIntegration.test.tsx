@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 
@@ -75,6 +75,7 @@ describe("Platform integration & cross-module navigation", () => {
   });
 
   afterEach(() => {
+    window.history.replaceState({}, "", "/");
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -129,5 +130,58 @@ describe("Platform integration & cross-module navigation", () => {
     await waitFor(() => {
       expect(screen.getByText(/API connected \(development · v0\.1\.0\)/i)).toBeInTheDocument();
     });
+  });
+
+  it("persists shopping bag items when navigating across modules", async () => {
+    vi.stubGlobal("fetch", createIntegrationFetchMock());
+    window.history.replaceState({}, "", "/store");
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Add to bag/i })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Add to bag/i }));
+    const initialBag = screen.getByRole("complementary", { name: "Shopping bag preview" });
+    expect(within(initialBag).getByText(/1 pack\b/i)).toBeInTheDocument();
+    expect(within(initialBag).getByText(/₹540/)).toBeInTheDocument();
+
+    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+    fireEvent.click(nav.querySelector('a[href="/brew-buddy"]')!);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { level: 1, name: /^Brew Buddy$/i }),
+      ).toBeInTheDocument();
+    });
+
+    fireEvent.click(nav.querySelector('a[href="/store"]')!);
+    await waitFor(() => {
+      expect(
+        screen.getByRole("complementary", { name: "Shopping bag preview" }),
+      ).toBeInTheDocument();
+    });
+    const persistedBag = screen.getByRole("complementary", { name: "Shopping bag preview" });
+    expect(within(persistedBag).getByText(/1 pack\b/i)).toBeInTheDocument();
+    expect(within(persistedBag).getByText(/Subtotal: ₹540/i)).toBeInTheDocument();
+  });
+
+  it("renders a 404 page with navigation recovery for unknown URLs", async () => {
+    vi.stubGlobal("fetch", createIntegrationFetchMock());
+    window.history.replaceState({}, "", "/unknown-brew-path");
+    render(<App />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: /We couldn't find that page\./i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("/unknown-brew-path")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to Overview" }));
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { name: /Quiet mornings, thoughtfully brewed\./i }),
+      ).toBeInTheDocument();
+    });
+    expect(window.location.pathname).toBe("/");
   });
 });

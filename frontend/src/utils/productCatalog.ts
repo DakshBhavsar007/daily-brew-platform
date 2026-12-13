@@ -1,4 +1,4 @@
-import type { ProductData, ProductImageConfig } from "../types/store";
+import type { BagItem, ProductData, ProductImageConfig } from "../types/store";
 
 export class ProductValidationError extends Error {
   constructor(message: string) {
@@ -96,7 +96,12 @@ export function parseProductData(
       `${sourceName}: invalid image.tone "${String(tone)}".`,
     );
   }
+  const src =
+    typeof imageObj.src === "string" && imageObj.src.trim()
+      ? imageObj.src.trim()
+      : undefined;
   const image: ProductImageConfig = {
+    src,
     alt: assertNonEmptyString(imageObj, "alt", `${sourceName}.image`),
     caption: assertNonEmptyString(imageObj, "caption", `${sourceName}.image`),
     badge: assertNonEmptyString(imageObj, "badge", `${sourceName}.image`),
@@ -282,4 +287,44 @@ export function computeSavings(
   const savingsAmount = mrp - price;
   const discountPercent = Math.round((savingsAmount / mrp) * 100);
   return { savingsAmount, discountPercent };
+}
+
+/** Add a product pack to the bag, capping per-SKU pack quantity at 12. */
+export function addBagItem(
+  items: BagItem[],
+  product: ProductData,
+  quantity: number,
+): BagItem[] {
+  if (quantity <= 0) {
+    return items;
+  }
+  const existing = items.find((item) => item.product.id === product.id);
+  if (existing) {
+    return items.map((item) =>
+      item.product.id === product.id
+        ? { ...item, quantity: Math.min(12, item.quantity + quantity) }
+        : item,
+    );
+  }
+  return [...items, { product, quantity: Math.min(12, quantity) }];
+}
+
+/** Adjust an existing bag line's pack count by `delta`, removing lines <= 0. */
+export function updateBagItemQuantity(
+  items: BagItem[],
+  productId: string,
+  delta: number,
+): BagItem[] {
+  return items
+    .map((item) =>
+      item.product.id === productId
+        ? { ...item, quantity: Math.min(12, item.quantity + delta) }
+        : item,
+    )
+    .filter((item) => item.quantity > 0);
+}
+
+/** Remove a product line completely from the bag. */
+export function removeBagItem(items: BagItem[], productId: string): BagItem[] {
+  return items.filter((item) => item.product.id !== productId);
 }

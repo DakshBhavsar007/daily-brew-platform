@@ -263,7 +263,7 @@ export function OrderFlowPage() {
                   </label>
                   <textarea
                     id="selected-order-draft"
-                    rows={4}
+                    rows={6}
                     value={customDraftText}
                     onChange={(event) => setCustomDraftText(event.target.value)}
                     className="w-full rounded-md border border-border-strong bg-cream px-3 py-2 text-xs leading-relaxed text-espresso"

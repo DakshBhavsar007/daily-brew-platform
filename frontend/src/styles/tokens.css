@@ -3,10 +3,13 @@
   --db-espresso: #241914;
   --db-coffee: #493329;
   --db-cream: #F7F3EC;
+  --db-ivory: #FAF6EE;
   --db-paper: #FFFEFB;
   --db-taupe: #8A7B70;
   --db-terracotta: #B96F45;
   --db-terracotta-dark: #9D5A34;
+  --db-copper: #B96F45;
+  --db-caramel: #C88A56;
 
   /* Semantic Status */
   --db-success: #47765B;
@@ -26,4 +29,6 @@
   --db-radius-sm: 6px;
   --db-radius-md: 10px;
   --db-shadow-subtle: 0 1px 2px rgba(36, 25, 20, 0.05);
+  --db-shadow-card: 0 10px 28px -12px rgba(36, 25, 20, 0.09);
+  --db-shadow-card-hover: 0 18px 36px -14px rgba(36, 25, 20, 0.16);
 }

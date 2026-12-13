@@ -15,7 +15,7 @@ export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
   };
 
   return (
-    <header className="border-b border-coffee bg-espresso text-paper">
+    <header className="border-b border-copper/25 bg-espresso text-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="/"

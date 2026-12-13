@@ -20,6 +20,7 @@ export interface ProductReview {
 }
 
 export interface ProductImageConfig {
+  src?: string;
   alt: string;
   caption: string;
   badge: string;
@@ -49,6 +50,11 @@ export interface ProductData {
   faqs: ProductFaq[];
   reviewsNotice: string;
   reviews: ProductReview[];
+}
+
+export interface BagItem {
+  product: ProductData;
+  quantity: number;
 }
 
 export interface PromoOfferConfig {

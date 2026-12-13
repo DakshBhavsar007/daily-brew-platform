@@ -137,17 +137,17 @@ export function BrewBuddyPage() {
         </div>
 
         {/* Mode Switcher & Eval Readiness */}
-        <div className="flex flex-col items-start gap-2 sm:items-end">
+        <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
           <div
             role="group"
             aria-label="Assistant retrieval mode"
-            className="inline-flex rounded-md border border-border-strong bg-paper p-1"
+            className="inline-flex shrink-0 rounded-md border border-border-strong bg-paper p-1"
           >
             <button
               type="button"
               aria-pressed={mode === "optimized"}
               onClick={() => setMode("optimized")}
-              className={`min-h-9 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`min-h-9 whitespace-nowrap rounded px-3 py-1.5 text-xs font-medium transition-colors ${
                 mode === "optimized"
                   ? "bg-espresso text-paper"
                   : "text-coffee hover:bg-sand"
@@ -159,7 +159,7 @@ export function BrewBuddyPage() {
               type="button"
               aria-pressed={mode === "baseline"}
               onClick={() => setMode("baseline")}
-              className={`min-h-9 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`min-h-9 whitespace-nowrap rounded px-3 py-1.5 text-xs font-medium transition-colors ${
                 mode === "baseline"
                   ? "bg-espresso text-paper"
                   : "text-coffee hover:bg-sand"

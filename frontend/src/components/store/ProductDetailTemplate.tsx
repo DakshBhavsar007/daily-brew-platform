@@ -41,12 +41,14 @@ export function ProductDetailTemplate({
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Visual & Spec Strip */}
-          <div className="lg:col-span-6">
-            <ProductVisual
-              image={product.image}
-              productName={product.name}
-              packSize={product.packSize}
-            />
+          <div className="lg:col-span-5">
+            <div className="mx-auto max-w-[420px] lg:mx-0">
+              <ProductVisual
+                image={product.image}
+                productName={product.name}
+                packSize={product.packSize}
+              />
+            </div>
 
             <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-border-warm pt-4 text-xs sm:grid-cols-3">
               <div>
@@ -71,7 +73,7 @@ export function ProductDetailTemplate({
           </div>
 
           {/* Product Details & Add to Bag */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta-dark">
               {product.category} · {product.packSize}
             </p>
@@ -106,7 +108,7 @@ export function ProductDetailTemplate({
                     )}
                   </div>
                   <p className="mt-1.5 text-xs text-taupe">
-                    Inclusive of taxes · Ships in 1–2 business days
+                    Ships in 1–2 business days · Delivery takes 3–7 business days
                   </p>
 
                   {/* Quantity & Add to Bag */}
@@ -304,7 +306,7 @@ export function ProductDetailTemplate({
                   <span className="text-xs font-semibold text-espresso">
                     {review.author}
                   </span>
-                  <span className="rounded-full border border-border-warm bg-cream px-2 py-0.5 text-[11px] font-medium text-taupe">
+                  <span className="text-[11px] font-medium text-taupe">
                     {review.sampleLabel} · {review.rating}/5
                   </span>
                 </div>

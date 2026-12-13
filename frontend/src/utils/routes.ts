@@ -13,6 +13,17 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { path: "/orderflow", label: "OrderFlow", shortNote: "Part C" },
 ] as const;
 
+export function isKnownRoute(pathname: string): boolean {
+  const cleaned = pathname.replace(/\/+$/, "") || "/";
+  return (
+    cleaned === "/" ||
+    cleaned === "/store" ||
+    cleaned.startsWith("/store/") ||
+    cleaned === "/brew-buddy" ||
+    cleaned === "/orderflow"
+  );
+}
+
 export function normalizeRoute(pathname: string): AppRoute {
   const cleaned = pathname.replace(/\/+$/, "") || "/";
   if (cleaned === "/store" || cleaned.startsWith("/store/")) {

@@ -8,7 +8,7 @@ Platform built for the **Daily Brew** Tech Intern take-home assignment, combinin
 - **Daily Brew Store (Part A — Implemented)**:
   - Reusable JSON-driven product page template (`ProductDetailTemplate`) loading `frontend/src/data/products/*.json` (`classic-cold-brew.json` and `hazelnut-cold-brew.json`) via Vite `import.meta.glob` and strict runtime validation.
   - Date-controlled promotional banner (`frontend/src/data/promoOffer.json` + `evaluatePromoOffer`) with explicit ISO-8601 timezone checks and safe fallback on invalid configs.
-  - Responsive storefront routes (`/store`, `/store/:slug`) with bag quantity preview (no checkout/payment flow).
+  - Responsive storefront routes (`/store`, `/store/:slug`) with studio product photography, interactive shopping bag quantity/remove controls persisted across module navigation, and a 404 route fallback (no checkout/payment flow).
 - **Brew Buddy AI (Part B — Implemented)**:
   - Structured knowledge base in `data/kb/` preserving the 5 supplied entries (`kb-001`–`kb-005`) plus 13 added Daily Brew entries (`kb-006`–`kb-018`).
   - Preserved baseline (`docs/supplied/baseline_from_pdf.py` + `backend/app/services/brew_buddy/baseline.py`) and separate BM25-retrieved optimized path (`backend/app/services/brew_buddy/optimized.py`).
@@ -70,7 +70,7 @@ uv sync
 uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Health check: `http://127.0.0.1:8000/api/health`
+Health check: `http://127.0.0.1:8000/api/health` · API docs (Swagger): `http://127.0.0.1:8000/docs`
 
 ### 3. Run the Frontend (`React` + `Vite`)
 
@@ -140,10 +140,10 @@ Executed live against `gemini` (`gemini-3.5-flash-lite`) on `2026-12-13T13:51:12
 - [`frontend/src/utils/productCatalog.ts`](./frontend/src/utils/productCatalog.ts) discovers all `.json` product files via `import.meta.glob`, validates required schema fields (`parseProductData`), and passes the selected product to one reusable [`ProductDetailTemplate`](./frontend/src/components/store/ProductDetailTemplate.tsx). Adding a third product requires dropping a third valid JSON file with no JSX duplication.
 - **Classic Cold Brew**: `200 ml × 6 pack`, selling price `₹540`, MRP `₹600` (`Save ₹60 · 10% off`), 3 benefits, ingredients, serving steps, 4 FAQs, and clearly labeled illustrative review placeholders.
 - **Hazelnut Cold Brew**: Uses the same template and KB-consistent specs (`200 ml × 6 pack`, natural hazelnut flavoring, no added sugar/dairy, 150 mg caffeine). Because the assignment brief did not specify a price or MRP for Hazelnut Cold Brew, `price` and `mrp` remain `null` and the UI displays *"Pricing pending in catalog"* rather than inventing rupee figures.
-- **Product Imagery**: No real photography assets were supplied in the assignment, so [`ProductVisual`](./frontend/src/components/store/ProductVisual.tsx) renders an explicitly labeled illustrative SVG bottle-pack visual (`4:3` aspect ratio).
+- **Product Imagery**: Uses the studio product photographs in [`frontend/public/images/`](./frontend/public/images/) (`hero-cold-brew.jpg`, `classic-cold-brew.jpg`, `hazelnut-cold-brew.jpg`, `cold-brew-collection.jpg`), while [`ProductVisual`](./frontend/src/components/store/ProductVisual.tsx) falls back gracefully to an explicitly labeled illustrative SVG bottle pack if any asset fails to load.
 
 ### Promotional Banner Date Logic
-- Offer configuration is stored in [`frontend/src/data/promoOffer.json`](./frontend/src/data/promoOffer.json) (`enabled`, `title`, `description`, optional `couponCode`, `startDate`, `endDate`).
+- Offer configuration is stored in [`frontend/src/data/promoOffer.json`](./frontend/src/data/promoOffer.json) (`enabled`, `title`, `description`, optional `couponCode`, `startDate`, `endDate`, ending `2026-12-31T23:59:59.999+05:30` so the final second stays active).
 - [`evaluatePromoOffer`](./frontend/src/utils/promo.ts) requires explicit ISO-8601 timestamps with timezone offsets (e.g. `+05:30`) and evaluates `startMs <= nowMs <= endMs` against the browser's current `new Date()` (with an injectable `now` parameter for deterministic unit tests).
 - Disabled, upcoming, expired, missing, or malformed configurations hide the banner safely, and invalid configs log a developer-visible error via `console.error`.
 
@@ -181,38 +181,37 @@ Executed live against `gemini` (`gemini-3.5-flash-lite`) on `2026-12-13T13:51:12
 ## Known Limitations & Next-Week Roadmap
 
 ### Known Limitations Across Modules
-- **Daily Brew Store**: Uses illustrative SVG packaging visuals (no product photography supplied), keeps Hazelnut Cold Brew pricing as *"Pricing pending in catalog"* rather than inventing prices absent from the brief, and marks sample reviews as illustrative placeholders.
+- **Daily Brew Store**: Uses custom studio product photography generated for the Daily Brew brand (falling back to illustrative SVG packaging visuals on image load errors), keeps Hazelnut Cold Brew pricing as *"Pricing pending in catalog"* rather than inventing prices absent from the brief, and marks sample reviews as illustrative placeholders.
 - **Brew Buddy AI**: Token counts and latencies were measured on `gemini-3.5-flash-lite` (`15/15`), while verified ₹ cost metadata and manual 15-question quality scoring remain pending; chat requests are single-turn; retrieval relies on pure BM25 with a curated Hinglish synonym dictionary.
 - **OrderFlow**: Supplied `orders.csv` omits `shipped_at`, so supplied shipped orders (`DB10231`) do not emit false delay warnings; the 2 supplied tickets belong to distinct customers (`0` multi-ticket customers in static CSV); draft replies are not auto-sent via WhatsApp/email.
 
 ### What We Would Do Next With Another Week
-1. **Complete & track live Brew Buddy evaluation**: Finalize human quality grading (`latest_eval_review.md`), add verified ₹ pricing metadata, test Groq side-by-side, and test Baseline toggle flows live in browser.
-2. **Store enhancements**: Add genuine product photography, multi-region/currency configuration (e.g., Dubai/AED with localized delivery copy per the assignment bonus), and preview/rollback workflow notes for live store releases.
+1. **Finalize live Brew Buddy evaluation**: Approve the manual quality grading (`latest_eval_review.md`), configure verified ₹ pricing metadata (`LLM_INPUT_PRICE_PER_M_USD`, `LLM_OUTPUT_PRICE_PER_M_USD`), and benchmark Groq side-by-side.
+2. **Store enhancements**: Add multi-region/currency configuration (e.g., Dubai/AED with localized delivery copy per the assignment bonus), live catalog CMS/inventory sync, and verified customer review moderation.
 3. **OrderFlow persistence & ops polish**: Migrate CSV storage to SQLite with composite `(customer_phone, created_at DESC)` and `order_id`/`awb` indexes, persist ticket status updates and agent notes, and add pagination/filter presets for delayed shipments.
-4. **Expanded cross-browser checks**: Test Brew Buddy `Baseline` mode live in browser, check intermediate `390px`/`768px`/`1024px` viewports directly, and check in Playwright-CI or remote Chrome DevTools (`chrome://inspect/#remote-debugging`).
+4. **Automated CI browser regression**: Run Playwright viewport/E2E checks (`1440px`, `1024px`, `768px`, `375px`) in CI and test an additional `390px` mobile spot-check.
 
 ## Verification Commands & End-to-End Results
 
 ### Automated Unit & Build Checks
-- **Backend (`cd backend && uv run pytest -q`)**: `38 passed, 1 warning in 4.40s`
-- **Frontend tests (`cd frontend && npm test`)**: `Test Files 5 passed (5)`, `Tests 20 passed (20)`
+- **Backend (`cd backend && uv run pytest -v`)**: `38 passed`
+- **Frontend tests (`cd frontend && npm test`)**: `Test Files 5 passed (5)`, `Tests 24 passed (24)`
 - **TypeScript (`cd frontend && npm run typecheck`)**: Passed (`tsc -b --noEmit`, exit `0`)
-- **Production build (`cd frontend && npm run build`)**: Passed (`✓ built in 1.18s`)
+- **Production build (`cd frontend && npm run build`)**: Passed (`tsc -b && vite build`, exit `0`)
 
 ### Live End-to-End Verification (`Playwright Chromium`)
-Full interactive E2E testing ran against simultaneous local **FastAPI** (`http://127.0.0.1:8000`) and **Vite** (`http://localhost:5173`) dev servers using pre-installed headless **Playwright Chromium (`chromium-1208`)**. *(Chrome DevTools MCP could not attach on this host because `DevToolsActivePort` / `chrome://inspect/#remote-debugging` was unavailable.)* Full details are recorded in [`docs/E2E_TEST_REPORT.md`](./docs/E2E_TEST_REPORT.md).
+Full interactive E2E and final regression testing ran against simultaneous local **FastAPI** (`http://127.0.0.1:8000`) and **Vite** (`http://localhost:5173`) dev servers using pre-installed headless **Playwright Chromium (`chromium-1208`)**. *(Chrome DevTools MCP could not attach on this host because `DevToolsActivePort` / `chrome://inspect/#remote-debugging` was unavailable.)* Full details are recorded in [`docs/E2E_TEST_REPORT.md`](./docs/E2E_TEST_REPORT.md) and [`docs/FINAL_APPLICATION_AUDIT.md`](./docs/FINAL_APPLICATION_AUDIT.md).
 
-- **Routes & connectivity**: Direct loads, client navigation, and browser reloads passed for `/`, `/store`, `/store/hazelnut-cold-brew`, `/brew-buddy`, and `/orderflow` with `API connected (development · v0.1.0)`, `200 OK` CORS/API responses, `0` console errors, `0` page errors, and `0` horizontal overflow at `1440px` desktop and `375px` mobile (including the mobile nav drawer).
-- **Daily Brew Store**: Verified Classic pricing (`₹540`, `MRP ₹600`), Hazelnut missing-price handling (`"Pricing pending in catalog"`), bag preview add/clear, 4 FAQ toggles, promo coupon copy, and date-bound visibility (`page.clock`: hidden on `2026-11-15`, active on `2026-12-13`, hidden on `2027-01-10`).
-- **Brew Buddy AI (`Optimized (BM25)` only)**: Verified live Gemini responses for the English storage chip (`kb-001`), Hinglish query (`kb-006`, `kb-001`), off-topic IPL redirect (`None matched`), loading indicator, and aborted-request error + `Retry message` recovery.
-  - **Not tested in live browser**: Switching to **Baseline (`Full KB`)** mode was not live-tested in Chromium (covered by backend unit tests and the CLI 15-question eval).
-- **OrderFlow**: Verified `T501`/`T502` open tickets, `DB10231` lookup with honest `"Ship date unavailable"`, seeded delayed shipment (`DB20730`), newest-first phone lookup (`9876500011` → `DB10233` then `DB10231`), empty state (`UNKNOWN99999`), editable/resettable reply drafts, and HTTP `500` search error + `Retry search` recovery.
-- **Fixes verified cleanly in E2E re-run**: Replaced stale landing-page subtitle, updated Brew Buddy's first suggested prompt to avoid a `kb-006`/`kb-001` BM25 phrasing collision without altering BM25, added `whitespace-nowrap` to OrderFlow's `Draft reply` button, and increased ticket draft textareas to `rows={6}` to prevent clipping.
+- **Routes, unknown URLs & responsive matrix (`27` scans)**: Direct loads, client navigation, mobile drawer (`#mobile-primary-nav`), and browser reloads passed for `/`, `/store`, `/store/classic-cold-brew`, `/store/hazelnut-cold-brew`, `/brew-buddy`, and `/orderflow` with `API connected (development · v0.1.0)`, `0` console errors, `0` page errors, `0` broken images, `0` clipped interactive controls, and `0` horizontal overflow across `1440px`, `1024px`, `768px`, and `375px` (`SiteFooter` tablet overlap resolved via `md:col-span-6` / `md:col-span-12 lg:col-span-4`). Unknown URLs (e.g., `/nonexistent-route`) render an explicit `404 · Page Not Found` view with navigation recovery back to `/` or `/store`.
+- **Daily Brew Store**: Verified Classic pricing (`₹540`, `MRP ₹600`), Hazelnut missing-price handling (`"Pricing pending in catalog"`), per-item bag `-`/`+`/`Remove` and `Clear bag` controls with persistence across `/` → `/brew-buddy` → `/store`, FAQ toggles, `"BREW15 Copy"` coupon feedback, and sub-second promo boundaries (`page.clock.set_fixed_time`: hidden `2026-11-30`, active `2026-12-31T23:59:59.999+05:30`, hidden `2027-01-01`).
+- **Brew Buddy AI (`Optimized (BM25)` & `Baseline (Full KB)`)**: Verified live `gemini-3.5-flash-lite` responses across both modes (`Optimized` Hinglish `kb-006`/`kb-001`, medical pregnancy doctor guidance, `Baseline` storage reply, and single-line `768px` mode toggle buttons) plus simulated HTTP `503` -> `Retry message` recovery and `Clear chat`.
+- **OrderFlow**: Verified `1,004` orders overview strip, `T501`/`T502` open tickets, `DB10231` (`"Ship date unavailable"`), `BD772110` AWB lookup (`DB10232`), newest-first phone lookup (`9876500011` → `DB10233`, `DB10231`), delayed flag (`DB20730`), empty state (`UNKNOWN99999`), unclipped `rows={6}` editable/resettable reply drafts, and simulated HTTP `500` search error + `Retry search` recovery.
 
 ## Documentation & Submission Artifacts
 
 - [AGENTS.md](./AGENTS.md) — AI collaboration rules and project conventions
 - [AI_NOTES.md](./AI_NOTES.md) — Real mistakes caught and human design decisions (recorded during development)
-- [docs/E2E_TEST_REPORT.md](./docs/E2E_TEST_REPORT.md) — Playwright Chromium E2E test report across live FastAPI + Vite servers
+- [docs/E2E_TEST_REPORT.md](./docs/E2E_TEST_REPORT.md) — Initial Playwright Chromium E2E test report plus post-audit re-verification appendix
+- [docs/FINAL_APPLICATION_AUDIT.md](./docs/FINAL_APPLICATION_AUDIT.md) — Complete functional/responsive audit report and post-fix remediation log
 - [docs/SUBMISSION_CHECKLIST.md](./docs/SUBMISSION_CHECKLIST.md) — Submission readiness tracker separating automated vs manual steps
 - [docs/assignment-reference.md](./docs/assignment-reference.md) — Verified assignment specifications and supplied data inventory
